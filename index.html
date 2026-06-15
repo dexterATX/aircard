@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroDrop | Alaska Airlines Ticket Resales</title>
+  <meta name="description" content="A premium Gen Z marketplace for reselling Alaska Airlines tickets with transparent fares, instant holds, and curated route drops.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="aurora aurora-one"></div>
+  <div class="aurora aurora-two"></div>
+  <div class="noise"></div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="AeroDrop home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M7 30.5 25.5 8.8c1.4-1.7 4.2-.7 4.2 1.6v10.1l9.9-3.8c1.8-.7 3.5 1.1 2.7 2.9l-17 36.7c-.8 1.8-3.4 1.4-3.7-.6l-3.4-22.3-8.7 4.9c-1.8 1-3.8-1.2-2.5-2.8Z"></path>
+          </svg>
+        </span>
+        <span>
+          <strong>AeroDrop</strong>
+          <small>Alaska fare drops</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links">
+        <a href="#search">Search fares</a>
+        <a href="#drops">Route drops</a>
+        <a href="#perks">Perks</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#search">Book a seat</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow">Premium Alaska Airlines ticket resales</p>
+        <h1>Secure the route. Flex the view.</h1>
+        <p class="hero-text">A high-class marketplace for Alaska Airlines routes, built for clean bookings, transparent resell fees, and last-minute drops that feel like a private sale.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#search">Find my fare</a>
+          <a class="button button-secondary" href="#drops">See today’s drops</a>
+        </div>
+        <div class="hero-stats" aria-label="Marketplace highlights">
+          <div>
+            <strong>12</strong>
+            <span>Alaska hubs</span>
+          </div>
+          <div>
+            <strong>48h</strong>
+            <span>fare holds</span>
+          </div>
+          <div>
+            <strong>0</strong>
+            <span>gatekeeping</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="flight-strip">
+          <span>SEA</span>
+          <span class="flight-line"></span>
+          <span>LAX</span>
+        </div>
+        <div class="ticket-card">
+          <div class="ticket-top">
+            <span>Alaska Airlines</span>
+            <strong>$89</strong>
+          </div>
+          <div class="ticket-route">
+            <span>Seattle</span>
+            <span>Los Angeles</span>
+          </div>
+          <div class="ticket-meta">
+            <span>Nonstop</span>
+            <span>2h 42m</span>
+            <span>Main Cabin</span>
+          </div>
+          <div class="ticket-bar"></div>
+          <p>Drop expires in 03:18:42</p>
+        </div>
+        <div class="mini-deal">
+          <div>
+            <span>Best vibe</span>
+            <strong>PDX → SFO</strong>
+          </div>
+          <em>$74</em>
+        </div>
+      </div>
+    </section>
+
+    <section id="search" class="search-section shell">
+      <div class="section-heading">
+        <p class="eyebrow">Live resale board</p>
+        <h2>Search Alaska Airlines route drops</h2>
+        <p>Filter curated reseller inventory by origin, destination, date, travelers, and cabin.</p>
+      </div>
+
+      <form class="search-panel" id="searchForm">
+        <label>
+          From
+          <select id="fromInput" name="from"></select>
+        </label>
+        <label>
+          To
+          <select id="toInput" name="to"></select>
+        </label>
+        <label>
+          Date
+          <input id="dateInput" name="date" type="date">
+        </label>
+        <label>
+          Travelers
+          <input id="travelersInput" name="travelers" type="number" min="1" max="8" value="1">
+        </label>
+        <label>
+          Cabin
+          <select id="cabinInput" name="cabin">
+            <option value="any">Any cabin</option>
+            <option value="Main Cabin">Main Cabin</option>
+            <option value="Premium Class">Premium Class</option>
+            <option value="First">First</option>
+          </select>
+        </label>
+        <button class="button button-primary" type="submit">Search fares</button>
+      </form>
+
+      <div class="quick-routes" aria-label="Popular route shortcuts">
+        <button type="button" data-from="SEA" data-to="LAX">SEA → LAX</button>
+        <button type="button" data-from="PDX" data-to="SFO">PDX → SFO</button>
+        <button type="button" data-from="ANC" data-to="SEA">ANC → SEA</button>
+        <button type="button" data-from="JFK" data-to="SEA">JFK → SEA</button>
+      </div>
+    </section>
+
+    <section id="drops" class="drops shell">
+      <div class="section-heading section-heading-row">
+        <div>
+          <p class="eyebrow">Curated inventory</p>
+          <h2>Today’s premium fare drops</h2>
+        </div>
+        <p class="results-count" id="resultsCount"></p>
+      </div>
+      <div class="deal-grid" id="dealGrid"></div>
+    </section>
+
+    <section id="perks" class="perks shell">
+      <div class="section-heading">
+        <p class="eyebrow">Private-club energy</p>
+        <h2>Resale without the chaos</h2>
+      </div>
+      <div class="perk-grid">
+        <article class="perk-card">
+          <span class="perk-icon">✦</span>
+          <h3>Transparent fees</h3>
+          <p>See base fare, reseller service fee, taxes, and total before you reserve.</p>
+        </article>
+        <article class="perk-card">
+          <span class="perk-icon">⚡</span>
+          <h3>Instant fare holds</h3>
+          <p>Lock a deal while your group chat decides who gets the window seat.</p>
+        </article>
+        <article class="perk-card">
+          <span class="perk-icon">◇</span>
+          <h3>Premium route curation</h3>
+          <p>West Coast, Alaska, and transcon routes surfaced for speed and savings.</p>
+        </article>
+        <article class="perk-card">
+          <span class="perk-icon">☁</span>
+          <h3>Clean booking flow</h3>
+          <p>A minimal checkout experience with clear passenger details and confirmation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="steps shell">
+      <div class="section-heading">
+        <p class="eyebrow">How it works</p>
+        <h2>Three taps from scroll to sky</h2>
+      </div>
+      <div class="step-grid">
+        <article>
+          <strong>01</strong>
+          <h3>Search the drop</h3>
+          <p>Choose your Alaska Airlines route, cabin, and date from the resale board.</p>
+        </article>
+        <article>
+          <strong>02</strong>
+          <h3>Reserve the fare</h3>
+          <p>Hold the ticket, review all fees, and confirm passenger details.</p>
+        </article>
+        <article>
+          <strong>03</strong>
+          <h3>Fly clean</h3>
+          <p>Receive your confirmation and travel with the same Alaska route experience.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="testimonials shell">
+      <div class="section-heading">
+        <p class="eyebrow">Social proof</p>
+        <h2>People booking smarter</h2>
+      </div>
+      <div class="testimonial-grid">
+        <figure>
+          <blockquote>“Found a SEA to San Diego fare during a coffee break. The whole flow felt premium, not sketchy.”</blockquote>
+          <figcaption>Maya R. — Seattle</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“The fare hold saved us. Our group chat was slow, but the ticket was not.”</blockquote>
+          <figcaption>Jordan T. — Portland</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Finally a travel site that does not look like it was built in 2009.”</blockquote>
+          <figcaption>Ari K. — Anchorage</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="faq" class="faq shell">
+      <div class="section-heading">
+        <p class="eyebrow">FAQ</p>
+        <h2>Know before you book</h2>
+      </div>
+      <div class="faq-grid">
+        <article>
+          <h3>Is AeroDrop affiliated with Alaska Airlines?</h3>
+          <p>No. AeroDrop is an independent ticket resale marketplace focused on Alaska Airlines routes.</p>
+        </article>
+        <article>
+          <h3>Are fares guaranteed?</h3>
+          <p>Demo fares are shown for design purposes. A production site would connect to live inventory and reservation APIs.</p>
+        </article>
+        <article>
+          <h3>Can I resell multiple seats?</h3>
+          <p>Yes. The booking flow supports group reservations and displays the total before confirmation.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand brand-dark" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M7 30.5 25.5 8.8c1.4-1.7 4.2-.7 4.2 1.6v10.1l9.9-3.8c1.8-.7 3.5 1.1 2.7 2.9l-17 36.7c-.8 1.8-3.4 1.4-3.7-.6l-3.4-22.3-8.7 4.9c-1.8 1-3.8-1.2-2.5-2.8Z"></path>
+            </svg>
+          </span>
+          <span>
+            <strong>AeroDrop</strong>
+            <small>Alaska fare drops</small>
+          </span>
+        </a>
+        <p>Independent resale marketplace for Alaska Airlines routes. Not affiliated with or endorsed by Alaska Airlines.</p>
+      </div>
+      <div>
+        <strong>Marketplace</strong>
+        <a href="#search">Search fares</a>
+        <a href="#drops">Route drops</a>
+        <a href="#perks">Perks</a>
+      </div>
+      <div>
+        <strong>Support</strong>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:hello@aerodrop.example">Contact</a>
+        <span>© <span id="year"></span> AeroDrop</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close booking panel">✕</button>
+      <div class="modal-copy">
+        <p class="eyebrow">Reserve this fare</p>
+        <h2 id="bookingTitle">Book your Alaska route</h2>
+        <p id="bookingSubtitle">Complete passenger details to hold your ticket.</p>
+      </div>
+      <form id="bookingForm" class="booking-form">
+        <div class="booking-summary">
+          <div>
+            <span>Route</span>
+            <strong id="summaryRoute"></strong>
+          </div>
+          <div>
+            <span>Date</span>
+            <strong id="summaryDate"></strong>
+          </div>
+          <div>
+            <span>Cabin</span>
+            <strong id="summaryCabin"></strong>
+          </div>
+          <div>
+            <span>Total</span>
+            <strong id="summaryTotal"></strong>
+          </div>
+        </div>
+        <label>
+          Full name
+          <input name="fullName" required placeholder="Avery Chen">
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" required placeholder="avery@example.com">
+        </label>
+        <label>
+          Phone
+          <input name="phone" required placeholder="(555) 014-2026">
+        </label>
+        <label>
+          Payment method
+          <select name="payment" required>
+            <option value="">Choose a method</option>
+            <option>Card ending in 4242</option>
+            <option>Apple Pay</option>
+            <option>Google Pay</option>
+          </select>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" required>
+          <span>I understand this is a resale reservation and all fees are shown before confirmation.</span>
+        </label>
+        <button class="button button-primary" type="submit">Confirm reservation</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
